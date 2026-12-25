@@ -119,7 +119,7 @@ export const STUDIO_INFO = {
 
 export const TEACHER_PROFILE = {
   name: '許湘鈴',
-  englishName: 'Lin Yen-Bai',
+  englishName: 'Hsiang Lin-Hsu',
   role: '主持人／繪畫指導',
   portraitImage: stillLifeTea,
   portraitCaption: '工作室午後自然光靜物擺設｜油彩與日常器物研究',
