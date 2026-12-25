@@ -60,13 +60,25 @@ export function AtelierView({ onNavigate }: AtelierViewProps) {
               <p key={idx}>{text}</p>
             ))}
 
-            <div className="atelier-timeline">
-              {TEACHER_PROFILE.timeline.map((item) => (
-                <div key={item.year} className="timeline-row">
-                  <span className="timeline-year">{item.year}</span>
-                  <span className="body-sm">{item.event}</span>
-                </div>
-              ))}
+            <div className="atelier-cv-section">
+              <span className="en-kicker">EDUCATION &amp; TEACHING｜學經歷</span>
+              <ul className="atelier-edu-list">
+                {TEACHER_PROFILE.education.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="atelier-cv-section">
+              <span className="en-kicker">EXHIBITIONS｜展覽經歷</span>
+              <div className="atelier-timeline">
+                {TEACHER_PROFILE.exhibitions.map((item, idx) => (
+                  <div key={`${item.year}-${idx}`} className="timeline-row">
+                    <span className="timeline-year">{item.year}</span>
+                    <span className="body-sm">{item.event}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>

@@ -1383,25 +1383,48 @@ a:focus-visible {
   color: var(--ink-secondary);
 }
 
+.atelier-cv-section {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.atelier-edu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule-light);
+}
+
+.atelier-edu-list li {
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--rule-light);
+  font-size: 0.92rem;
+  color: var(--ink-primary);
+  letter-spacing: 0.03em;
+}
+
 .atelier-timeline {
-  margin-top: 1.2rem;
   border-top: 1px solid var(--rule-light);
 }
 
 .timeline-row {
   display: grid;
-  grid-template-columns: 92px 1fr;
-  gap: 1.2rem;
-  padding-block: 0.95rem;
+  grid-template-columns: 112px 1fr;
+  gap: 1.1rem;
+  padding-block: 0.85rem;
   border-bottom: 1px solid var(--rule-light);
   font-size: 0.88rem;
+  align-items: baseline;
 }
 
 .timeline-year {
   font-family: var(--font-serif-en);
   font-size: 0.95rem;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   color: var(--accent-ochre);
+  white-space: nowrap;
 }
 
 .pillars-grid {
