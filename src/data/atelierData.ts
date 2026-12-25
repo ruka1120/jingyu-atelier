@@ -94,7 +94,7 @@ export interface ContactChannel {
 }
 
 export const STUDIO_INFO = {
-  nameZh: '靜隅畫室',
+  nameZh: '三木目畫室',
   nameEn: 'Jingyu Atelier',
   tagline: '成人古典與日常繪畫工作室 · 台北',
   heroKicker: 'FEATURED EXHIBITION · AFTER THE JOURNEY',
