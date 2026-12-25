@@ -17,6 +17,7 @@ export function ArtworkLightbox({
 }: ArtworkLightboxProps) {
   const currentIndex = collection.findIndex((item) => item.id === artwork.id);
   const exhibition = EXHIBITIONS.find((ex) => ex.id === artwork.exhibitionId);
+  const series = exhibition?.series?.find((s) => s.id === artwork.seriesId);
 
   const goPrev = () => {
     const prevIndex = (currentIndex - 1 + collection.length) % collection.length;
@@ -47,6 +48,7 @@ export function ArtworkLightbox({
 
   const formattedIndex = String(currentIndex + 1).padStart(2, '0');
   const formattedTotal = String(collection.length).padStart(2, '0');
+  const paragraphs = artwork.statement ? artwork.statement.split('\n').filter(Boolean) : [];
 
   return (
     <div
@@ -77,7 +79,8 @@ export function ArtworkLightbox({
           <div className="lightbox-sheet-top">
             {exhibition && (
               <span className="en-kicker">
-                {exhibition.periodEn} · {exhibition.title}
+                {exhibition.title}
+                {series ? ` · ${series.title}` : ` · ${exhibition.periodEn}`}
               </span>
             )}
 
@@ -85,33 +88,52 @@ export function ArtworkLightbox({
               <h2 id="lightbox-artwork-title" className="lightbox-title">
                 {artwork.title}
               </h2>
+              {artwork.subtitleZh && (
+                <span className="artwork-meta" style={{ fontSize: '0.9rem' }}>
+                  {artwork.subtitleZh}
+                </span>
+              )}
               <span className="lightbox-subtitle">{artwork.englishTitle}</span>
             </div>
 
             <div className="lightbox-specs">
-              <span className="lightbox-spec-label">學員</span>
+              <span className="lightbox-spec-label">創作者</span>
               <span className="lightbox-spec-value">
                 {artwork.studentName}（{artwork.studentContext}）
               </span>
-              <span className="lightbox-spec-label">媒材</span>
-              <span className="lightbox-spec-value">{artwork.medium}</span>
-              <span className="lightbox-spec-label">尺寸</span>
-              <span className="lightbox-spec-value">{artwork.dimensions}</span>
+              {artwork.medium && (
+                <>
+                  <span className="lightbox-spec-label">媒材</span>
+                  <span className="lightbox-spec-value">{artwork.medium}</span>
+                </>
+              )}
+              {artwork.dimensions && (
+                <>
+                  <span className="lightbox-spec-label">尺寸</span>
+                  <span className="lightbox-spec-value">{artwork.dimensions}</span>
+                </>
+              )}
               <span className="lightbox-spec-label">年份</span>
               <span className="lightbox-spec-value">{artwork.year}</span>
             </div>
 
-            <div className="lightbox-statement">
-              <span className="en-kicker">ARTIST STATEMENT｜學員創作自述</span>
-              <p>{artwork.statement}</p>
-            </div>
+            {paragraphs.length > 0 && (
+              <div className="lightbox-statement">
+                <span className="en-kicker">ARTIST STATEMENT｜創作自述</span>
+                {paragraphs.map((p, idx) => (
+                  <p key={idx}>{p}</p>
+                ))}
+              </div>
+            )}
 
-            <div className="lightbox-teacher-note">
-              <span className="en-kicker" style={{ fontSize: '0.7rem' }}>
-                CURATOR&apos;S NOTE｜林硯白老師札記
-              </span>
-              <p>{artwork.teacherNote}</p>
-            </div>
+            {artwork.teacherNote && (
+              <div className="lightbox-teacher-note">
+                <span className="en-kicker" style={{ fontSize: '0.7rem' }}>
+                  CURATOR&apos;S NOTE｜林硯白老師札記
+                </span>
+                <p>{artwork.teacherNote}</p>
+              </div>
+            )}
           </div>
 
           <div className="lightbox-nav">

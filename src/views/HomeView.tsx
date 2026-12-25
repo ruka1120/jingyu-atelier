@@ -74,7 +74,7 @@ export function HomeView({ onNavigate, onOpenArtwork }: HomeViewProps) {
                   當期精選｜《{heroArtwork.title}》· {heroArtwork.studentName}
                 </span>
                 <span className="en-label" style={{ fontSize: '0.72rem' }}>
-                  AUTUMN 2026
+                  AFTER THE JOURNEY · 2026
                 </span>
               </div>
             </button>
@@ -156,15 +156,15 @@ export function HomeView({ onNavigate, onOpenArtwork }: HomeViewProps) {
         <div className="container">
           <div className="section-header">
             <div className="section-header-left">
-              <span className="en-kicker">SELECTED WORKS</span>
-              <h2 className="heading-lg">精選學員作品選輯</h2>
+              <span className="en-kicker">SELECTED WORKS · AFTER THE JOURNEY</span>
+              <h2 className="heading-lg">精選展出作品選輯</h2>
             </div>
             <button
               type="button"
               className="btn-ghost"
               onClick={() => onNavigate('exhibitions')}
             >
-              <span>展開全部 6 件作品</span>
+              <span>展開全部 {ARTWORKS.length} 件作品</span>
               <ArrowRight size={15} strokeWidth={1.5} />
             </button>
           </div>

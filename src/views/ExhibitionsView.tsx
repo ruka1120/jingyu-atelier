@@ -1,3 +1,4 @@
+import { Calendar, Clock, MapPin, Users } from 'lucide-react';
 import { ARTWORKS, EXHIBITIONS, type Artwork } from '../data/atelierData';
 import { ArtworkCard } from '../components/ArtworkCard';
 
@@ -30,7 +31,7 @@ export function ExhibitionsView({
           <span className="en-kicker">EXHIBITIONS &amp; ARCHIVE</span>
           <h1 className="heading-xl">主題展廳與學員畫作</h1>
           <p className="body-lead" style={{ margin: 0 }}>
-            依季度策展與研究主題收錄成人學員的完成作品。點擊任一幅畫作即可開啟全螢幕燈箱，細看筆觸、閱讀學員創作自述與老師札記。
+            依季度策展與研究主題收錄展出作品。點擊任一幅畫作即可開啟全螢幕燈箱，細看筆觸與閱讀完整創作自述。
           </p>
         </div>
       </section>
@@ -106,7 +107,91 @@ export function ExhibitionsView({
                 </div>
               </div>
 
-              {isSingleWithDetail ? (
+              {/* Real Exhibition Venue / Schedule Strip */}
+              {exhibition.meta && (
+                <div className="exhibition-meta-strip">
+                  <div className="meta-strip-grid">
+                    <div className="meta-strip-item">
+                      <Calendar size={14} strokeWidth={1.6} aria-hidden="true" />
+                      <div>
+                        <span className="meta-strip-label">展期 DATES</span>
+                        <span className="meta-strip-val">{exhibition.meta.dates}</span>
+                      </div>
+                    </div>
+
+                    <div className="meta-strip-item">
+                      <MapPin size={14} strokeWidth={1.6} aria-hidden="true" />
+                      <div>
+                        <span className="meta-strip-label">地點 VENUE</span>
+                        <span className="meta-strip-val">
+                          {exhibition.meta.venue}｜{exhibition.meta.address}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="meta-strip-item">
+                      <Clock size={14} strokeWidth={1.6} aria-hidden="true" />
+                      <div>
+                        <span className="meta-strip-label">開放時間 HOURS</span>
+                        <span className="meta-strip-val">{exhibition.meta.hours}</span>
+                      </div>
+                    </div>
+
+                    <div className="meta-strip-item">
+                      <Users size={14} strokeWidth={1.6} aria-hidden="true" />
+                      <div>
+                        <span className="meta-strip-label">參展 ARTISTS</span>
+                        <span className="meta-strip-val">{exhibition.meta.artists}</span>
+                      </div>
+                    </div>
+                  </div>
+                  {exhibition.meta.note && (
+                    <p className="meta-strip-note">{exhibition.meta.note}</p>
+                  )}
+                </div>
+              )}
+
+              {/* Grouped by Series if exhibition has curated sub-series */}
+              {exhibition.series && exhibition.series.length > 0 ? (
+                <div className="exhibition-series-list">
+                  {exhibition.series.map((series, sIdx) => {
+                    const seriesWorks = chapterWorks.filter((w) => w.seriesId === series.id);
+                    if (seriesWorks.length === 0) return null;
+
+                    return (
+                      <div key={series.id} className="exhibition-series-group">
+                        <div className="exhibition-series-head">
+                          <div className="series-title-group">
+                            <span className="en-kicker" style={{ fontSize: '0.72rem' }}>
+                              SERIES 0{sIdx + 1} · {series.englishTitle}
+                            </span>
+                            <h3 className="heading-md">{series.title}</h3>
+                          </div>
+                          <p className="series-desc">{series.description}</p>
+                        </div>
+
+                        <div className="chapter-works-grid">
+                          {seriesWorks.map((artwork) => (
+                            <div
+                              key={artwork.id}
+                              className={
+                                artwork.aspect === 'panoramic' ? 'artwork-grid-panoramic' : ''
+                              }
+                            >
+                              <ArtworkCard
+                                artwork={artwork}
+                                onOpen={(selected) =>
+                                  onOpenArtwork(selected, visibleCollection)
+                                }
+                              />
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : isSingleWithDetail ? (
                 <div className="chapter-study-layout">
                   <ArtworkCard
                     artwork={chapterWorks[0]}

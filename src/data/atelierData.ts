@@ -1,3 +1,19 @@
+// ── 《遠方之後》After the Journey — 許湘鈴 作品圖檔 ──────────────────
+import atjShoreOfLight from '../assets/after-the-journey/shore_of_light.jpg';
+import atjUnreachedHorizon from '../assets/after-the-journey/unreached_horizon.jpg';
+import atjValleyWind from '../assets/after-the-journey/valley_wind.jpg';
+import atjWalkingTogether from '../assets/after-the-journey/walking_together.jpg';
+import atjTarokoGorge from '../assets/after-the-journey/taroko_gorge.jpg';
+import atjTarokoComposition from '../assets/after-the-journey/taroko_composition.jpg';
+import atjIndustrialCity from '../assets/after-the-journey/industrial_city.jpg';
+import atjCityBecomingLight from '../assets/after-the-journey/city_becoming_light.jpg';
+import atjImpressionParis from '../assets/after-the-journey/impression_paris.jpg';
+import atjAuversChurch from '../assets/after-the-journey/auvers_church.jpg';
+import atjWetlandReeds from '../assets/after-the-journey/wetland_reeds.jpg';
+import atjBlueTerraces from '../assets/after-the-journey/blue_terraces.jpg';
+import atjGlimmer from '../assets/after-the-journey/glimmer.jpg';
+
+// ── 畫室常態示範展廳圖檔 ───────────────────────────────────────────
 import stillLifeFigs from '../assets/still_life_figs.jpg';
 import stillLifeGlass from '../assets/still_life_glass.jpg';
 import stillLifeTea from '../assets/still_life_tea.jpg';
@@ -14,24 +30,42 @@ export type PageRoute = 'home' | 'exhibitions' | 'atelier' | 'contact';
 export interface Artwork {
   id: string;
   exhibitionId: string;
+  seriesId?: string;
   title: string;
+  subtitleZh?: string;
   englishTitle: string;
-  medium: string;
-  dimensions: string;
+  medium?: string;
+  dimensions?: string;
   year: string;
   studentName: string;
   studentContext: string;
   isAnonymous?: boolean;
-  statement: string;
-  teacherNote: string;
+  statement?: string;
+  teacherNote?: string;
   image: string;
-  aspect: 'landscape' | 'portrait';
+  aspect: 'landscape' | 'portrait' | 'square' | 'panoramic';
   featuredOnHome?: boolean;
   detailPlate?: {
     image: string;
     caption: string;
     note: string;
   };
+}
+
+export interface ExhibitionSeries {
+  id: string;
+  title: string;
+  englishTitle: string;
+  description: string;
+}
+
+export interface ExhibitionMeta {
+  dates: string;
+  venue: string;
+  address: string;
+  hours: string;
+  artists: string;
+  note?: string;
 }
 
 export interface Exhibition {
@@ -45,6 +79,8 @@ export interface Exhibition {
   shortDesc: string;
   curatorialStatement: string;
   coverImage: string;
+  meta?: ExhibitionMeta;
+  series?: ExhibitionSeries[];
 }
 
 export interface ContactChannel {
@@ -61,11 +97,11 @@ export const STUDIO_INFO = {
   nameZh: '靜隅畫室',
   nameEn: 'Jingyu Atelier',
   tagline: '成人古典與日常繪畫工作室 · 台北',
-  heroKicker: 'ADULT FINE ART ATELIER · TAIPEI',
+  heroKicker: 'FEATURED EXHIBITION · AFTER THE JOURNEY',
   heroHeadlineLine1: '讓成熟的目光，',
   heroHeadlineLine2: '在畫布上慢慢安頓。',
   heroDescription:
-    '靜隅畫室專為成人學員設立，從古典寫實的光影觀察到水彩粉彩的日常紀錄，以沉靜的小班節奏，陪伴每一位學員找回專注觀看與表達的可能。',
+    '靜隅畫室專為成人學員設立，從古典寫實的光影觀察到旅行與日常的內在風景，以沉靜的小班節奏，陪伴每一位學員找回專注觀看與表達的可能。',
   quote:
     '「畫畫從來不是天賦的競賽，而是成年人在繁忙生活之外，重新學會安靜觀看、與時間同處的一種方式。」',
   quoteAuthor: '林硯白｜靜隅畫室主持人',
@@ -89,7 +125,7 @@ export const TEACHER_PROFILE = {
   portraitCaption: '工作室午後自然光靜物擺設｜油彩與日常器物研究',
   paragraphs: [
     '畢業於藝術學院繪畫組，後赴歐洲進行古典寫實油畫與素描材料研究。十餘年來長期專注於成人藝術教學，深信成年人擁有最豐富的生活感知與情緒層次，欠缺的往往只是不被催促的練習空間。',
-    '在靜隅畫室，課堂不追求速成模板或討喜的可愛構圖，而是回歸最根本的「觀察」——看清楚光如何在陶器表面轉折、陰影裡藏著哪些冷暖層次、雨後的柏油路怎麼承接街燈的溫度。',
+    '在靜隅畫室，課堂不追求速成模板或討喜的可愛構圖，而是回歸最根本的「觀察」——看清楚光如何在陶器表面轉折、陰影裡藏著哪些冷暖層次、旅途與日常如何在記憶裡沉澱成屬於自己的風景。',
     '無論是從未拿過畫筆的零基礎學員，或希望重拾舊日興趣的創作者，我們都以一對一的個別對話陪伴前進，讓每幅畫都能誠實停留在屬於學員當下的生命狀態裡。',
   ],
   timeline: [
@@ -132,9 +168,54 @@ export const STUDIO_PILLARS = [
 
 export const EXHIBITIONS: Exhibition[] = [
   {
+    id: 'after-the-journey-2026',
+    termCode: 'FEATURED EXHIBITION',
+    periodZh: '2026 繪畫創作聯展',
+    periodEn: 'AFTER THE JOURNEY · 2026',
+    title: '《遠方之後》',
+    englishTitle: 'After the Journey',
+    mediumSummary: '許湘鈴 × 高國誌 繪畫創作聯展 · 許湘鈴作品選輯',
+    shortDesc:
+      '「遠方」對兩位創作者而言，既是踏上的旅途，也是心底的回聲。收錄許湘鈴「路&燈」、「城市」與「旅行經驗」三大系列共 13 件作品。',
+    curatorialStatement:
+      '「遠方之後」以旅行與日常為出發點，將過去的移動經驗與生活片段，經過時間的沉澱，轉化為可被停留與凝視的存在，呈現在繪畫創作中。此次許湘鈴作品分為三個部分：路&燈系列、時空與建築交織的城市系列，以及旅行經驗。',
+    coverImage: atjShoreOfLight,
+    meta: {
+      dates: '2026年 4月17日（五）至 5月9日（六）',
+      venue: '外琨塔 Vaikuntha 藝術中心',
+      address: '台北市龍江路 71 巷 14 號',
+      hours: '11:00 – 18:00（週一、二公休，週日至 17:00）',
+      artists: '許湘鈴、高國誌 繪畫創作聯展',
+      note: '目前線上展廳收錄雲端資料夾提供之許湘鈴 13 件高解析作品圖檔；另 PDF 導覽中收錄之《自由球前的對峙》、《光的方向》與《太魯閣系列》夜色幅，待補齊獨立圖檔後上架。',
+    },
+    series: [
+      {
+        id: 'road-and-light',
+        title: '路&燈系列',
+        englishTitle: 'ROAD & LIGHT',
+        description:
+          '在作品中，「路」不一定是指真實的道路，它更像是一種媒介——一種存在於「我」與「所凝視的對象」之間的心靈路徑：從光之彼岸中遠方的孤島，風從山谷來中：山谷與我之間的道路連結，太魯閣峽谷中切割岩石的河流……它們都像是一條無形的路。讓我得以在距離中靠近，也能在靠近中遠望。',
+      },
+      {
+        id: 'city-architecture',
+        title: '時空與建築交織的城市系列',
+        englishTitle: 'CITY: SPACE & ARCHITECTURE',
+        description:
+          '城市系列的創作源起於創作者以家鄉高雄為發想題材，並延伸至所經歷過的城市。離開高雄、來到台北之後，與家鄉拉開的距離反而讓人更看見工業遺構與生活交織的日常景象——煙囪、管線與廠房結構成為時間停留的痕跡，與個人經驗在畫面中彼此交織。',
+      },
+      {
+        id: 'travel-experience',
+        title: '旅行經驗',
+        englishTitle: 'TRAVEL REFLECTIONS',
+        description:
+          '回歸本次展覽的主題「遠方之後」，「遠方」既是踏上的旅途，也是心底的回聲。當走入陌生的城市與風景，在觀察與行走之間，悄然與世界展開對話。這些經驗沉澱於作品之中——既是對內在的探尋，也是對記憶的翻閱；在層層堆疊之中，梳理情感，並重塑心中的風景。',
+      },
+    ],
+  },
+  {
     id: 'autumn-2026',
-    termCode: 'EXHIBITION 01',
-    periodZh: '2026 秋季期展',
+    termCode: 'EXHIBITION 02',
+    periodZh: '2026 秋季期展（示範）',
     periodEn: 'AUTUMN 2026',
     title: '《靜光與器物》',
     englishTitle: 'Still Light & Vessels',
@@ -147,8 +228,8 @@ export const EXHIBITIONS: Exhibition[] = [
   },
   {
     id: 'spring-2026',
-    termCode: 'EXHIBITION 02',
-    periodZh: '2026 春季期展',
+    termCode: 'EXHIBITION 03',
+    periodZh: '2026 春季期展（示範）',
     periodEn: 'SPRING 2026',
     title: '《雨後街角與晨光》',
     englishTitle: 'After Rain & Morning Light',
@@ -161,8 +242,8 @@ export const EXHIBITIONS: Exhibition[] = [
   },
   {
     id: 'archive-2025',
-    termCode: 'EXHIBITION 03',
-    periodZh: '2025 基礎研究特展',
+    termCode: 'EXHIBITION 04',
+    periodZh: '2025 基礎研究特展（示範）',
     periodEn: 'ARCHIVE 2025',
     title: '《石膏與結構》',
     englishTitle: 'Plaster & Form',
@@ -176,6 +257,197 @@ export const EXHIBITIONS: Exhibition[] = [
 ];
 
 export const ARTWORKS: Artwork[] = [
+  // ── 《遠方之後》：路&燈系列 ────────────────────────────────────────
+  {
+    id: 'atj-shore-of-light',
+    exhibitionId: 'after-the-journey-2026',
+    seriesId: 'road-and-light',
+    title: '光之彼岸',
+    englishTitle: 'Shore of Light',
+    year: '2026',
+    studentName: '許湘鈴',
+    studentContext: '《遠方之後》聯展 · 路&燈系列',
+    statement:
+      '聖米歇爾山靜立於潮間帶，第一次看見它時，我心想——這是多麼夢幻而崇高的一座孤島。那種崇高而夢幻的孤絕感，喚起了我腦海中卡夫卡筆下的《城堡》。\n「橋」、「孤島」、「城堡」交織成畫面的意象，而我將倒影化作一座無形的橋，那是存在「此岸」與「彼岸」之間——既虛幻又真實的距離。\n這件作品雖然我放在「路&燈系列」，但同時也存在著我對古老城堡的想像。透過倒影的延伸，我試著捕捉旅客（我）與歷史交會時產生的共鳴，呈現出一個在現實之外，更屬於內心深處的夢幻空間。',
+    image: atjShoreOfLight,
+    aspect: 'square',
+  },
+  {
+    id: 'atj-unreached-horizon',
+    exhibitionId: 'after-the-journey-2026',
+    seriesId: 'road-and-light',
+    title: '未至之境',
+    englishTitle: 'Unreached Horizon',
+    year: '2026',
+    studentName: '許湘鈴',
+    studentContext: '《遠方之後》聯展 · 路&燈系列',
+    statement:
+      '靈感來自一段在勻淨湖的旅行，在苗栗三義的道路上，反覆繞行於相同道路，視覺在腦海中不斷回放，回來後發展成此系列。透過畫面強烈對比，前方籠罩幽暗薄霧，天空卻明亮泛白，形成光影衝突。我試著表現一種不安與孤寂的狀態，如置身未知之地。光線被置於畫面下方，既貼近觀者又指向遠方；遠處一盞未點亮的路燈靜默存在，引導觀者走入孤寂的畫面之中。',
+    image: atjUnreachedHorizon,
+    aspect: 'landscape',
+    featuredOnHome: true,
+  },
+  {
+    id: 'atj-valley-wind',
+    exhibitionId: 'after-the-journey-2026',
+    seriesId: 'road-and-light',
+    title: '風從山谷吹來',
+    englishTitle: 'Wind from the Valley',
+    year: '2026',
+    studentName: '許湘鈴',
+    studentContext: '《遠方之後》聯展 · 路&燈系列',
+    statement:
+      '定山溪大橋是連結札幌與山谷溫泉區的通道。我站在北海道定山溪大橋上，冷冽的寒風從山谷吹來，秋天將盡、冬天欲來，眼前的山，被午後的光染成赭紅與灰藍，一切彷彿靜止，卻又在流動。',
+    image: atjValleyWind,
+    aspect: 'landscape',
+  },
+  {
+    id: 'atj-walking-together',
+    exhibitionId: 'after-the-journey-2026',
+    seriesId: 'road-and-light',
+    title: '一起散步',
+    englishTitle: 'Walking Together',
+    year: '2026',
+    studentName: '許湘鈴',
+    studentContext: '《遠方之後》聯展 · 路&燈系列',
+    statement:
+      '畫面來自於騎行河堤時的觀察經驗。牽著寵物散步的人們，如同一幀幀閃過的畫面，雖然轉瞬即逝，卻在記憶中反覆浮現，構成日常的流動片段。\n日落餘暉與路燈初亮交替的時刻，天空瀰漫著柔和的紫粉色調；當路燈逐漸取代自然的餘光，世界的輪廓也隨之變得模糊而柔軟。這種介於明與暗之間的狀態，是我眼中河濱最具詩意的片刻，而這些瞬間的切片，也在腦海中慢慢沉澱，成為留存於記憶裡的影像。',
+    image: atjWalkingTogether,
+    aspect: 'landscape',
+    featuredOnHome: true,
+  },
+  {
+    id: 'atj-taroko-gorge',
+    exhibitionId: 'after-the-journey-2026',
+    seriesId: 'road-and-light',
+    title: '太魯閣系列（峽谷）',
+    englishTitle: 'Taroko Series — Gorge',
+    year: '2026',
+    studentName: '許湘鈴',
+    studentContext: '《遠方之後》聯展 · 路&燈系列',
+    statement:
+      '這組作品源於太魯閣國家公園的景象記憶。地震與封閉之後，曾經可抵達的風景逐漸成為無法回返的存在。過去行走其間的經驗——岩壁與溪流的變化、耳邊偶爾傳來的落石聲、夜晚將車停在山谷中步行前行的片刻、空谷回音與滿天星光——都沉澱為記憶的一部分，成為創作的起點。\n在畫面中，我不再追求具體再現，而是透過簡化的結構與色塊，重新組織對空間的感受。三件作品分別在媒材、肌理與形式上進行不同的嘗試，使風景從外在景觀轉化為內在經驗。對我而言，這組作品既是對消逝景觀的回望，也是與過去重新連結的一種方式。',
+    image: atjTarokoGorge,
+    aspect: 'portrait',
+  },
+  {
+    id: 'atj-taroko-composition',
+    exhibitionId: 'after-the-journey-2026',
+    seriesId: 'road-and-light',
+    title: '太魯閣系列（構成）',
+    englishTitle: 'Taroko Series — Composition',
+    year: '2026',
+    studentName: '許湘鈴',
+    studentContext: '《遠方之後》聯展 · 路&燈系列',
+    statement:
+      '這組作品源於太魯閣國家公園的景象記憶。地震與封閉之後，曾經可抵達的風景逐漸成為無法回返的存在。過去行走其間的經驗——岩壁與溪流的變化、耳邊偶爾傳來的落石聲、夜晚將車停在山谷中步行前行的片刻、空谷回音與滿天星光——都沉澱為記憶的一部分，成為創作的起點。\n在畫面中，我不再追求具體再現，而是透過簡化的結構與色塊，重新組織對空間的感受。三件作品分別在媒材、肌理與形式上進行不同的嘗試，使風景從外在景觀轉化為內在經驗。',
+    image: atjTarokoComposition,
+    aspect: 'portrait',
+  },
+
+  // ── 《遠方之後》：時空與建築交織的城市系列 ─────────────────────────
+  {
+    id: 'atj-industrial-city',
+    exhibitionId: 'after-the-journey-2026',
+    seriesId: 'city-architecture',
+    title: '工業城市',
+    englishTitle: 'Industrial City',
+    year: '2026',
+    studentName: '許湘鈴',
+    studentContext: '《遠方之後》聯展 · 城市系列',
+    statement:
+      '過去曾有一年的時間，我每週數天搭捷運往返楠梓。這是一個工廠密佈的區域，窗外除了無數煙囪與石化槽，工業區中同時也存在著居民的生活空間，兩者在同一場域中並置。在一次又一次的往返中，這樣的景象逐漸在腦海中重疊累積。隨著石化產業遷移，部分廠區留下了未被完全清除的結構與遺跡。這些失去功能的工業構件，成為時間停留的痕跡，也轉化為畫面中的物件，當代城市的樣貌。\n創作上，我以層層堆疊的方式，將記憶中的視覺影像反覆疊加於畫面之中。煙囪與工業建築被簡化為幾何造型，透過重複與排列，將鋼筋水泥的結構抽象化，強調線條與體塊之間的碰撞與對比，並營造出粗糙且帶有顆粒感的質地。在這樣的畫面中，工業的運作、遺留下的結構，以及居住的氣息彼此交織。',
+    image: atjIndustrialCity,
+    aspect: 'square',
+    featuredOnHome: true,
+  },
+  {
+    id: 'atj-city-becoming-light',
+    exhibitionId: 'after-the-journey-2026',
+    seriesId: 'city-architecture',
+    title: '城市逐漸變成光',
+    subtitleZh: '記憶的工業視窗',
+    englishTitle: 'The City Gradually Turns into Light',
+    year: '2026',
+    studentName: '許湘鈴',
+    studentContext: '《遠方之後》聯展 · 城市系列',
+    statement:
+      '作品中的白色框架在畫面中佔據了視覺的核心，源自我在高雄居住時所見的中石化廠房遺址。這些曾支撐城市工業發展的結構，在功能消失之後，轉化為承載時間與記憶的殘影，如同一扇被留下的「視窗」。城市不止被工業區圍繞，住宅區也充滿了工業遺留的痕跡。\n我以白色、藍與灰作為主要色調，在層層堆疊的住宅區建築之中開出一條通往天空的視徑。視線穿越舊有結構，延伸至遠方的藍天。在幾何化的都市空間裡，尋找一種片刻的安靜，也是一種對自由與開闊的想像。',
+    image: atjCityBecomingLight,
+    aspect: 'portrait',
+  },
+  {
+    id: 'atj-impression-paris',
+    exhibitionId: 'after-the-journey-2026',
+    seriesId: 'city-architecture',
+    title: '印象巴黎',
+    englishTitle: 'Impression of Paris',
+    year: '2026',
+    studentName: '許湘鈴',
+    studentContext: '《遠方之後》聯展 · 城市系列',
+    statement:
+      '在巴黎旅遊的三週裡，藍色屋頂與暖黃牆面交織的景象在視線中反覆出現。除了鮮明的建築語彙，那些出現於屋頂的大大小小煙囪更令我著迷。它們曾是日常生活中溫度的象徵，如今靜默佇立於屋脊之上，成為見證城市變遷的老物件。\n在創作中，我將複雜的建築解構成簡潔的幾何色塊，使煙囪的輪廓化為牆面與屋簷間律動的節奏。遠方隱約浮現的艾菲爾鐵塔，與這些失能的煙囪遙相對望，構築出一種既熟悉卻又帶有距離的空間感。這些隨著時間推移遺留下的結構，不止是城市的歷史刻痕，也是個人情感的承載點，使畫面呈現一場介於現實與記憶之間的回憶……',
+    image: atjImpressionParis,
+    aspect: 'portrait',
+    featuredOnHome: true,
+  },
+  {
+    id: 'atj-auvers-church',
+    exhibitionId: 'after-the-journey-2026',
+    seriesId: 'city-architecture',
+    title: '奧維教堂',
+    englishTitle: 'The Church at Auvers',
+    year: '2026',
+    studentName: '許湘鈴',
+    studentContext: '《遠方之後》聯展 · 城市系列',
+    statement:
+      '奧維小鎮——梵谷生命最後的地方。沿著梵谷曾走過的小路慢慢尋訪，找尋那些曾出現在畫作裡的場景，最終我在奧維教堂前駐足。眼前的景象，正是幾天前在奧塞美術館看到的，梵谷筆下的那個角度：一百多年前的梵谷就站在此處……',
+    image: atjAuversChurch,
+    aspect: 'portrait',
+  },
+
+  // ── 《遠方之後》：旅行經驗 ─────────────────────────────────────────
+  {
+    id: 'atj-wetland-reeds',
+    exhibitionId: 'after-the-journey-2026',
+    seriesId: 'travel-experience',
+    title: '溼地上的蘆葦',
+    englishTitle: 'Reeds on the Wetland',
+    year: '2026',
+    studentName: '許湘鈴',
+    studentContext: '《遠方之後》聯展 · 旅行經驗',
+    statement: '收錄於《遠方之後》展覽「旅行經驗」單元。',
+    image: atjWetlandReeds,
+    aspect: 'landscape',
+  },
+  {
+    id: 'atj-blue-terraces',
+    exhibitionId: 'after-the-journey-2026',
+    seriesId: 'travel-experience',
+    title: '藍色梯田',
+    englishTitle: 'Blue Terraces',
+    year: '2026',
+    studentName: '許湘鈴',
+    studentContext: '《遠方之後》聯展 · 旅行經驗',
+    statement: '收錄於《遠方之後》展覽「旅行經驗」單元。',
+    image: atjBlueTerraces,
+    aspect: 'landscape',
+  },
+  {
+    id: 'atj-glimmer',
+    exhibitionId: 'after-the-journey-2026',
+    seriesId: 'travel-experience',
+    title: '微光',
+    englishTitle: 'Glimmer',
+    year: '2026',
+    studentName: '許湘鈴',
+    studentContext: '《遠方之後》聯展 · 旅行經驗',
+    statement: '收錄於《遠方之後》展覽「旅行經驗」單元。',
+    image: atjGlimmer,
+    aspect: 'panoramic',
+  },
+
+  // ── 畫室示範展廳作品 ───────────────────────────────────────────────
   {
     id: 'figs-and-stoneware',
     exhibitionId: 'autumn-2026',
@@ -192,7 +464,6 @@ export const ARTWORKS: Artwork[] = [
       '宥安對器物的比例掌握很敏銳，這幅作品最動人的是後段罩染時放下了過度銳利的邊線，讓陶壺與無花果自然融進暖灰色的空間裡。',
     image: stillLifeFigs,
     aspect: 'landscape',
-    featuredOnHome: true,
   },
   {
     id: 'amber-carafe-pears',
@@ -211,7 +482,6 @@ export const ARTWORKS: Artwork[] = [
       '透過克制的筆觸處理透光琥珀色，梨子與橄欖葉的冷暖對比恰到好處，是一幅十分耐看的古典靜物練習。',
     image: stillLifeGlass,
     aspect: 'portrait',
-    featuredOnHome: true,
   },
   {
     id: 'teapot-and-notebook',
@@ -229,7 +499,6 @@ export const ARTWORKS: Artwork[] = [
       '深焙陶壺、青瓷與舊皮革三種截然不同的材質在同一塊柔和陰影下各安其位，充分展現致遠在肌理觀察上的耐心。',
     image: stillLifeTea,
     aspect: 'landscape',
-    featuredOnHome: false,
   },
   {
     id: 'rainy-alley-light',
@@ -247,7 +516,6 @@ export const ARTWORKS: Artwork[] = [
       '映彤大膽保留了紙面呼吸感與前景濕潤的倒影筆觸，複雜的建築細節沒有顯得擁擠，整條巷子的空氣彷彿剛下過一場清爽的雨。',
     image: watercolorAlley,
     aspect: 'landscape',
-    featuredOnHome: true,
   },
   {
     id: 'morning-window-cafe',
@@ -265,7 +533,6 @@ export const ARTWORKS: Artwork[] = [
       '善用暖灰底紙作為中間調，讓亮處的紗簾與木桌反光顯得格外溫柔，是一幅非常誠實而成熟的日常寫生。',
     image: pastelCafe,
     aspect: 'portrait',
-    featuredOnHome: false,
   },
   {
     id: 'plaster-bust-study',
@@ -284,7 +551,6 @@ export const ARTWORKS: Artwork[] = [
       '沒有急著抹去輔助線，反而誠實展現了學院派從大形體推敲到細節排線的思維過程，明暗交界線的轉折尤其穩定。',
     image: charcoalBust,
     aspect: 'portrait',
-    featuredOnHome: true,
     detailPlate: {
       image: detailCharcoalHatching,
       caption: '局部細節放大｜眉骨轉折、交叉排線與原始輔助線（DETAIL PLATE）',

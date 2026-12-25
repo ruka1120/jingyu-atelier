@@ -8,6 +8,12 @@ interface ArtworkCardProps {
 }
 
 export function ArtworkCard({ artwork, onOpen, showMediumLine = true }: ArtworkCardProps) {
+  const altText = artwork.medium ? `${artwork.title} — ${artwork.medium}` : `${artwork.title} — ${artwork.studentName}`;
+  const metaParts = [
+    artwork.medium ? artwork.medium.split('（')[0] : undefined,
+    artwork.dimensions,
+  ].filter(Boolean);
+
   return (
     <button
       id={`artwork-card-${artwork.id}`}
@@ -18,10 +24,7 @@ export function ArtworkCard({ artwork, onOpen, showMediumLine = true }: ArtworkC
     >
       <div className="artwork-mat">
         <div className="artwork-frame">
-          <img
-            src={artwork.image}
-            alt={`${artwork.title} — ${artwork.medium}`}
-          />
+          <img src={artwork.image} alt={altText} />
           <span className="artwork-overlay-hint" aria-hidden="true">
             <Maximize2 size={12} strokeWidth={1.6} />
             賞析自述
@@ -31,12 +34,21 @@ export function ArtworkCard({ artwork, onOpen, showMediumLine = true }: ArtworkC
 
       <div className="artwork-caption">
         <div className="artwork-caption-top">
-          <h3 className="artwork-title">{artwork.title}</h3>
+          <h3 className="artwork-title">
+            {artwork.title}
+            {artwork.subtitleZh && (
+              <span className="artwork-subtitle-zh"> — {artwork.subtitleZh}</span>
+            )}
+          </h3>
           <span className="artwork-year">{artwork.year}</span>
         </div>
-        {showMediumLine && <span className="artwork-meta">{artwork.medium.split('（')[0]} · {artwork.dimensions}</span>}
+        {showMediumLine && metaParts.length > 0 && (
+          <span className="artwork-meta">{metaParts.join(' · ')}</span>
+        )}
         <span className="artwork-artist">
-          {artwork.isAnonymous ? `${artwork.studentName}（${artwork.studentContext}）` : `${artwork.studentName}｜${artwork.studentContext}`}
+          {artwork.isAnonymous
+            ? `${artwork.studentName}（${artwork.studentContext}）`
+            : `${artwork.studentName}｜${artwork.studentContext}`}
         </span>
       </div>
     </button>
