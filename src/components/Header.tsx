@@ -38,7 +38,7 @@ export function Header({ activeRoute, onNavigate }: HeaderProps) {
             type="button"
             className="brand-mark"
             onClick={() => handleSelect('home')}
-            aria-label="回到靜隅畫室首頁"
+            aria-label="回到三木目畫室首頁"
           >
             <span className="brand-mark-zh">{STUDIO_INFO.nameZh}</span>
             <span className="brand-mark-en">{STUDIO_INFO.nameEn}</span>

@@ -1,4 +1,4 @@
-name: Deploy Jingyu Atelier to GitHub Pages
+name: Deploy Hsiang Atelier to GitHub Pages
 
 on:
   push:

@@ -168,7 +168,7 @@ export function ContactView() {
                   fontWeight="500"
                   fontFamily="Noto Serif TC, serif"
                 >
-                  靜隅畫室 Jingyu Atelier
+                  三木目畫室Hsiang Atelier
                 </text>
               </svg>
               <div
