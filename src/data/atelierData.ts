@@ -95,7 +95,7 @@ export interface ContactChannel {
 
 export const STUDIO_INFO = {
   nameZh: '三木目畫室',
-  nameEn: 'Jingyu Atelier',
+  nameEn: 'Hsiang Atelier',
   tagline: '成人古典與日常繪畫工作室 · 台北',
   heroKicker: 'FEATURED EXHIBITION · AFTER THE JOURNEY',
   heroHeadlineLine1: '讓成熟的目光，',
@@ -104,7 +104,7 @@ export const STUDIO_INFO = {
     '三木目畫室專為成人學員設立，從古典寫實的光影觀察到旅行與日常的內在風景，以沉靜的小班節奏，陪伴每一位學員找回專注觀看與表達的可能。',
   quote:
     '「畫畫從來不是天賦的競賽，而是成年人在繁忙生活之外，重新學會安靜觀看、與時間同處的一種方式。」',
-  quoteAuthor: '林硯白｜三木目畫室主持人',
+  quoteAuthor: '許湘鈴｜三木目畫室主持人',
   enrollmentInvite:
     '工作室採小班常態制，不定期開放新生與插班名額。若你在這批學員作品裡看見自己想靠近的光影或節奏，歡迎透過 LINE、Instagram 或 Email 與我們聯繫，洽詢近期時段與參觀安排。',
   address: '台北市大安區青田街 12 巷 9 號 2 樓',
@@ -118,7 +118,7 @@ export const STUDIO_INFO = {
 };
 
 export const TEACHER_PROFILE = {
-  name: '林硯白',
+  name: '許湘鈴',
   englishName: 'Lin Yen-Bai',
   role: '主持人／繪畫指導',
   portraitImage: stillLifeTea,
@@ -564,27 +564,27 @@ export const CONTACT_CHANNELS: ContactChannel[] = [
     id: 'line',
     labelZh: 'LINE 官方帳號',
     labelEn: 'LINE OFFICIAL',
-    handle: '@jingyu.atelier',
+    handle: '@Hsiang.atelier',
     description: '最快速的洽詢方式，歡迎詢問近期成人小班空缺與預約參觀時段。',
-    href: 'https://line.me/R/ti/p/@jingyu.atelier',
+    href: 'https://line.me/R/ti/p/@Hsiang.atelier',
     actionLabel: '開啟 LINE',
   },
   {
     id: 'instagram',
     labelZh: 'Instagram',
     labelEn: 'INSTAGRAM',
-    handle: '@jingyu_atelier',
+    handle: '@hsiang_artspace',
     description: '定期記錄課堂日常、新完成的學員畫作與季度展覽資訊。',
-    href: 'https://instagram.com/jingyu_atelier',
+    href: 'https://www.instagram.com/hsiang_artspace',
     actionLabel: '前往 IG',
   },
   {
     id: 'email',
     labelZh: '電子郵件',
     labelEn: 'EMAIL',
-    handle: 'hello@jingyu-atelier.tw',
+    handle: 'hello@Hsiang-atelier.tw',
     description: '適合詳細說明你的繪畫經驗、偏好的媒材或合作展覽邀約。',
-    href: 'mailto:hello@jingyu-atelier.tw?subject=三木目畫室%20成人繪畫洽詢',
+    href: 'mailto:hello@Hsiang-atelier.tw?subject=三木目畫室%20成人繪畫洽詢',
     actionLabel: '寄出信件',
   },
 ];
