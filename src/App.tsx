@@ -11,6 +11,7 @@ import { Footer } from './components/Footer';
 import { ArtworkLightbox } from './components/ArtworkLightbox';
 import { HomeView } from './views/HomeView';
 import { ExhibitionsView } from './views/ExhibitionsView';
+import { StudentsView } from './views/StudentsView';
 import { AtelierView } from './views/AtelierView';
 import { ContactView } from './views/ContactView';
 
@@ -21,7 +22,12 @@ interface LightboxState {
 
 function getInitialRoute(): PageRoute {
   const hash = window.location.hash.replace('#', '');
-  if (hash === 'exhibitions' || hash === 'atelier' || hash === 'contact') {
+  if (
+    hash === 'exhibitions' ||
+    hash === 'students' ||
+    hash === 'atelier' ||
+    hash === 'contact'
+  ) {
     return hash;
   }
   return 'home';
@@ -30,6 +36,7 @@ function getInitialRoute(): PageRoute {
 export function App() {
   const [route, setRoute] = useState<PageRoute>(getInitialRoute);
   const [selectedExhibitionId, setSelectedExhibitionId] = useState<string>('all');
+  const [selectedStudentGroupId, setSelectedStudentGroupId] = useState<string>('all');
   const [lightbox, setLightbox] = useState<LightboxState | null>(null);
 
   useEffect(() => {
@@ -53,10 +60,12 @@ export function App() {
     }
   }, []);
 
-  const handleNavigate = (nextRoute: PageRoute, exhibitionId?: string) => {
+  const handleNavigate = (nextRoute: PageRoute, targetId?: string) => {
     setRoute(nextRoute);
     if (nextRoute === 'exhibitions') {
-      setSelectedExhibitionId(exhibitionId ?? 'all');
+      setSelectedExhibitionId(targetId ?? 'all');
+    } else if (nextRoute === 'students') {
+      setSelectedStudentGroupId(targetId ?? 'all');
     }
     window.location.hash = nextRoute === 'home' ? '' : nextRoute;
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -78,6 +87,15 @@ export function App() {
         <ExhibitionsView
           selectedExhibitionId={selectedExhibitionId}
           onSelectExhibition={setSelectedExhibitionId}
+          onOpenArtwork={handleOpenArtwork}
+        />
+      )}
+
+      {route === 'students' && (
+        <StudentsView
+          selectedGroupId={selectedStudentGroupId}
+          onSelectGroup={setSelectedStudentGroupId}
+          onNavigate={handleNavigate}
           onOpenArtwork={handleOpenArtwork}
         />
       )}

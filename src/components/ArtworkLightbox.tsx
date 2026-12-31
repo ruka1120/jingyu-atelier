@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { EXHIBITIONS, type Artwork } from '../data/atelierData';
+import { EXHIBITIONS, TEACHER_PROFILE, type Artwork } from '../data/atelierData';
 
 interface ArtworkLightboxProps {
   artwork: Artwork;
@@ -129,7 +129,7 @@ export function ArtworkLightbox({
             {artwork.teacherNote && (
               <div className="lightbox-teacher-note">
                 <span className="en-kicker" style={{ fontSize: '0.7rem' }}>
-                  CURATOR&apos;S NOTE｜林硯白老師札記
+                  CURATOR&apos;S NOTE｜{TEACHER_PROFILE.name}老師札記
                 </span>
                 <p>{artwork.teacherNote}</p>
               </div>

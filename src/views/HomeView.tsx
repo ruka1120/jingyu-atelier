@@ -15,6 +15,12 @@ interface HomeViewProps {
 
 export function HomeView({ onNavigate, onOpenArtwork }: HomeViewProps) {
   const heroArtwork = ARTWORKS[0];
+  const mainExhibitions = EXHIBITIONS.filter((ex) => ex.category === 'exhibition');
+  const studentShowcases = EXHIBITIONS.filter((ex) => ex.category === 'student');
+  const mainIds = new Set(mainExhibitions.map((ex) => ex.id));
+  const studentIds = new Set(studentShowcases.map((ex) => ex.id));
+  const mainArtworkCount = ARTWORKS.filter((w) => mainIds.has(w.exhibitionId)).length;
+  const studentPreviewWorks = ARTWORKS.filter((w) => studentIds.has(w.exhibitionId)).slice(0, 3);
   const selectedWorks = ARTWORKS.filter((item) => item.featuredOnHome);
 
   return (
@@ -42,12 +48,12 @@ export function HomeView({ onNavigate, onOpenArtwork }: HomeViewProps) {
                 <ArrowRight size={16} strokeWidth={1.6} />
               </button>
               <button
-                id="hero-contact-btn"
+                id="hero-students-btn"
                 type="button"
                 className="btn-ghost"
-                onClick={() => onNavigate('contact')}
+                onClick={() => onNavigate('students')}
               >
-                <span>聯繫洽詢招生</span>
+                <span>欣賞學員作品</span>
                 <ArrowRight size={15} strokeWidth={1.5} />
               </button>
             </div>
@@ -58,14 +64,14 @@ export function HomeView({ onNavigate, onOpenArtwork }: HomeViewProps) {
               id="hero-featured-artwork"
               type="button"
               className="artwork-card"
-              onClick={() => onOpenArtwork(heroArtwork, ARTWORKS)}
+              onClick={() => onOpenArtwork(heroArtwork, ARTWORKS.filter((w) => mainIds.has(w.exhibitionId)))}
               aria-label={`檢視精選作品《${heroArtwork.title}》`}
             >
               <div className="artwork-mat">
                 <div className="artwork-frame">
                   <img
                     src={heroArtwork.image}
-                    alt={`${heroArtwork.title} — ${heroArtwork.medium}`}
+                    alt={`${heroArtwork.title} — ${heroArtwork.studentName}`}
                   />
                 </div>
               </div>
@@ -96,20 +102,20 @@ export function HomeView({ onNavigate, onOpenArtwork }: HomeViewProps) {
           <div className="section-header">
             <div className="section-header-left">
               <span className="en-kicker">CURATED EXHIBITIONS</span>
-              <h2 className="heading-lg">主題策展與期別紀錄</h2>
+              <h2 className="heading-lg">當期展覽紀錄</h2>
             </div>
             <button
               type="button"
               className="btn-ghost"
               onClick={() => onNavigate('exhibitions')}
             >
-              <span>查看全部展廳</span>
+              <span>進入展廳（{mainArtworkCount} 件）</span>
               <ArrowRight size={15} strokeWidth={1.5} />
             </button>
           </div>
 
           <div className="exhibition-index-list">
-            {EXHIBITIONS.map((exhibition) => {
+            {mainExhibitions.map((exhibition) => {
               const count = ARTWORKS.filter((w) => w.exhibitionId === exhibition.id).length;
               return (
                 <button
@@ -151,7 +157,7 @@ export function HomeView({ onNavigate, onOpenArtwork }: HomeViewProps) {
         </div>
       </section>
 
-      {/* Selected Student Works Wall */}
+      {/* Selected Exhibition Works Wall */}
       <section className="section-block hairline-top">
         <div className="container">
           <div className="section-header">
@@ -164,7 +170,7 @@ export function HomeView({ onNavigate, onOpenArtwork }: HomeViewProps) {
               className="btn-ghost"
               onClick={() => onNavigate('exhibitions')}
             >
-              <span>展開全部 {ARTWORKS.length} 件作品</span>
+              <span>展開全部 {mainArtworkCount} 件作品</span>
               <ArrowRight size={15} strokeWidth={1.5} />
             </button>
           </div>
@@ -182,8 +188,39 @@ export function HomeView({ onNavigate, onOpenArtwork }: HomeViewProps) {
         </div>
       </section>
 
+      {/* Dedicated Student Works Preview Band */}
+      <section className="section-block hairline-top" style={{ backgroundColor: 'var(--bg-surface)' }}>
+        <div className="container">
+          <div className="section-header">
+            <div className="section-header-left">
+              <span className="en-kicker">STUDENT WORKS · ATELIER ARCHIVE</span>
+              <h2 className="heading-lg">學員作品專區</h2>
+            </div>
+            <button
+              id="home-students-more-btn"
+              type="button"
+              className="btn-ghost"
+              onClick={() => onNavigate('students')}
+            >
+              <span>瀏覽全部學員作品</span>
+              <ArrowRight size={15} strokeWidth={1.5} />
+            </button>
+          </div>
+
+          <div className="chapter-works-grid">
+            {studentPreviewWorks.map((artwork) => (
+              <ArtworkCard
+                key={artwork.id}
+                artwork={artwork}
+                onOpen={(selected) => onOpenArtwork(selected, studentPreviewWorks)}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Quiet Enrollment Invitation Band */}
-      <section className="invite-band">
+      <section className="invite-band" style={{ backgroundColor: 'var(--bg-paper)' }}>
         <div className="container invite-inner">
           <div className="invite-copy">
             <span className="en-kicker">ADMISSIONS &amp; INQUIRIES</span>

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Calendar, Clock, MapPin, Users } from 'lucide-react';
 import { ARTWORKS, EXHIBITIONS, type Artwork } from '../data/atelierData';
 import { ArtworkCard } from '../components/ArtworkCard';
@@ -13,15 +14,26 @@ export function ExhibitionsView({
   onSelectExhibition,
   onOpenArtwork,
 }: ExhibitionsViewProps) {
-  const visibleExhibitions =
-    selectedExhibitionId === 'all'
-      ? EXHIBITIONS
-      : EXHIBITIONS.filter((ex) => ex.id === selectedExhibitionId);
+  const mainExhibitions = EXHIBITIONS.filter((ex) => ex.category === 'exhibition');
+  const mainIds = new Set(mainExhibitions.map((ex) => ex.id));
+  const mainArtworks = ARTWORKS.filter((w) => mainIds.has(w.exhibitionId));
+  const [selectedSeriesId, setSelectedSeriesId] = useState<string>('all');
 
-  const visibleCollection =
-    selectedExhibitionId === 'all'
-      ? ARTWORKS
-      : ARTWORKS.filter((w) => w.exhibitionId === selectedExhibitionId);
+  const isSingleExhibition = mainExhibitions.length === 1;
+  const activeExhibition = isSingleExhibition ? mainExhibitions[0] : undefined;
+
+  const visibleExhibitions =
+    isSingleExhibition || selectedExhibitionId === 'all'
+      ? mainExhibitions
+      : mainExhibitions.filter((ex) => ex.id === selectedExhibitionId);
+
+  const visibleCollection = isSingleExhibition
+    ? selectedSeriesId === 'all'
+      ? mainArtworks
+      : mainArtworks.filter((w) => w.seriesId === selectedSeriesId)
+    : selectedExhibitionId === 'all'
+      ? mainArtworks
+      : mainArtworks.filter((w) => w.exhibitionId === selectedExhibitionId);
 
   return (
     <main>
@@ -29,55 +41,93 @@ export function ExhibitionsView({
       <section className="page-hero">
         <div className="container page-hero-inner reveal">
           <span className="en-kicker">EXHIBITIONS &amp; ARCHIVE</span>
-          <h1 className="heading-xl">主題展廳與學員畫作</h1>
+          <h1 className="heading-xl">展廳與畫作</h1>
           <p className="body-lead" style={{ margin: 0 }}>
-            依季度策展與研究主題收錄展出作品。點擊任一幅畫作即可開啟全螢幕燈箱，細看筆觸與閱讀完整創作自述。
+            收錄三木目畫室主持人之主題展覽與代表作品。點擊任一幅畫作即可開啟全螢幕燈箱，細看筆觸與閱讀完整創作自述。
           </p>
         </div>
       </section>
 
-      {/* Term Filter Tabs */}
+      {/* Filter Tabs: Series filter when single exhibition, Exhibition filter when multiple */}
       <div className="container">
-        <div className="filter-tabs-bar" role="tablist" aria-label="篩選主題策展期別">
-          <button
-            id="filter-exhibition-all"
-            type="button"
-            role="tab"
-            aria-selected={selectedExhibitionId === 'all'}
-            className={`filter-tab ${selectedExhibitionId === 'all' ? 'is-active' : ''}`}
-            onClick={() => onSelectExhibition('all')}
-          >
-            <span>全部展廳</span>
-            <span className="filter-tab-count">({ARTWORKS.length})</span>
-          </button>
+        {isSingleExhibition && activeExhibition?.series && activeExhibition.series.length > 0 ? (
+          <div className="filter-tabs-bar" role="tablist" aria-label="篩選展覽作品系列">
+            <button
+              id="filter-series-all"
+              type="button"
+              role="tab"
+              aria-selected={selectedSeriesId === 'all'}
+              className={`filter-tab ${selectedSeriesId === 'all' ? 'is-active' : ''}`}
+              onClick={() => setSelectedSeriesId('all')}
+            >
+              <span>全部系列</span>
+              <span className="filter-tab-count">({mainArtworks.length})</span>
+            </button>
 
-          {EXHIBITIONS.map((ex) => {
-            const count = ARTWORKS.filter((w) => w.exhibitionId === ex.id).length;
-            const isActive = selectedExhibitionId === ex.id;
-            return (
-              <button
-                key={ex.id}
-                id={`filter-exhibition-${ex.id}`}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                className={`filter-tab ${isActive ? 'is-active' : ''}`}
-                onClick={() => onSelectExhibition(ex.id)}
-              >
-                <span>{ex.periodZh}・{ex.title}</span>
-                <span className="filter-tab-count">({count})</span>
-              </button>
-            );
-          })}
-        </div>
+            {activeExhibition.series.map((series) => {
+              const count = mainArtworks.filter((w) => w.seriesId === series.id).length;
+              const isActive = selectedSeriesId === series.id;
+              return (
+                <button
+                  key={series.id}
+                  id={`filter-series-${series.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  className={`filter-tab ${isActive ? 'is-active' : ''}`}
+                  onClick={() => setSelectedSeriesId(series.id)}
+                >
+                  <span>{series.title}</span>
+                  <span className="filter-tab-count">({count})</span>
+                </button>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="filter-tabs-bar" role="tablist" aria-label="篩選主題策展期別">
+            <button
+              id="filter-exhibition-all"
+              type="button"
+              role="tab"
+              aria-selected={selectedExhibitionId === 'all'}
+              className={`filter-tab ${selectedExhibitionId === 'all' ? 'is-active' : ''}`}
+              onClick={() => onSelectExhibition('all')}
+            >
+              <span>全部展廳</span>
+              <span className="filter-tab-count">({mainArtworks.length})</span>
+            </button>
+
+            {mainExhibitions.map((ex) => {
+              const count = mainArtworks.filter((w) => w.exhibitionId === ex.id).length;
+              const isActive = selectedExhibitionId === ex.id;
+              return (
+                <button
+                  key={ex.id}
+                  id={`filter-exhibition-${ex.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  className={`filter-tab ${isActive ? 'is-active' : ''}`}
+                  onClick={() => onSelectExhibition(ex.id)}
+                >
+                  <span>{ex.periodZh}・{ex.title}</span>
+                  <span className="filter-tab-count">({count})</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* Curated Exhibition Chapters */}
       <div className="container">
         {visibleExhibitions.map((exhibition) => {
-          const chapterWorks = ARTWORKS.filter((w) => w.exhibitionId === exhibition.id);
-          const isSingleWithDetail =
-            chapterWorks.length === 1 && Boolean(chapterWorks[0].detailPlate);
+          const chapterWorks = mainArtworks.filter((w) => w.exhibitionId === exhibition.id);
+          const visibleSeries = exhibition.series
+            ? selectedSeriesId === 'all' || !isSingleExhibition
+              ? exhibition.series
+              : exhibition.series.filter((s) => s.id === selectedSeriesId)
+            : [];
 
           return (
             <section
@@ -107,7 +157,6 @@ export function ExhibitionsView({
                 </div>
               </div>
 
-              {/* Real Exhibition Venue / Schedule Strip */}
               {exhibition.meta && (
                 <div className="exhibition-meta-strip">
                   <div className="meta-strip-grid">
@@ -151,10 +200,11 @@ export function ExhibitionsView({
                 </div>
               )}
 
-              {/* Grouped by Series if exhibition has curated sub-series */}
-              {exhibition.series && exhibition.series.length > 0 ? (
+              {visibleSeries.length > 0 ? (
                 <div className="exhibition-series-list">
-                  {exhibition.series.map((series, sIdx) => {
+                  {visibleSeries.map((series) => {
+                    const originalIndex =
+                      exhibition.series?.findIndex((s) => s.id === series.id) ?? 0;
                     const seriesWorks = chapterWorks.filter((w) => w.seriesId === series.id);
                     if (seriesWorks.length === 0) return null;
 
@@ -163,7 +213,7 @@ export function ExhibitionsView({
                         <div className="exhibition-series-head">
                           <div className="series-title-group">
                             <span className="en-kicker" style={{ fontSize: '0.72rem' }}>
-                              SERIES 0{sIdx + 1} · {series.englishTitle}
+                              SERIES 0{originalIndex + 1} · {series.englishTitle}
                             </span>
                             <h3 className="heading-md">{series.title}</h3>
                           </div>
@@ -190,33 +240,6 @@ export function ExhibitionsView({
                       </div>
                     );
                   })}
-                </div>
-              ) : isSingleWithDetail ? (
-                <div className="chapter-study-layout">
-                  <ArtworkCard
-                    artwork={chapterWorks[0]}
-                    onOpen={(selected) => onOpenArtwork(selected, visibleCollection)}
-                  />
-
-                  {chapterWorks[0].detailPlate && (
-                    <div className="study-detail-panel">
-                      <span className="en-kicker">DETAIL PLATE｜局部筆觸研究</span>
-                      <div className="study-detail-mat">
-                        <img
-                          src={chapterWorks[0].detailPlate.image}
-                          alt={chapterWorks[0].detailPlate.caption}
-                        />
-                      </div>
-                      <div className="study-detail-note">
-                        <span className="artwork-title" style={{ fontSize: '0.96rem' }}>
-                          {chapterWorks[0].detailPlate.caption}
-                        </span>
-                        <p className="body-sm" style={{ margin: 0 }}>
-                          {chapterWorks[0].detailPlate.note}
-                        </p>
-                      </div>
-                    </div>
-                  )}
                 </div>
               ) : (
                 <div

@@ -28,6 +28,9 @@ export function Footer({ onNavigate }: FooterProps) {
               <button type="button" className="footer-link" onClick={() => onNavigate('exhibitions')}>
                 展廳與畫作 Exhibitions
               </button>
+              <button type="button" className="footer-link" onClick={() => onNavigate('students')}>
+                學員作品 Student Works
+              </button>
               <button type="button" className="footer-link" onClick={() => onNavigate('atelier')}>
                 關於工作室 Atelier
               </button>

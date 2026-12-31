@@ -21,11 +21,12 @@ import charcoalBust from '../assets/charcoal_bust.jpg';
 import watercolorAlley from '../assets/watercolor_alley.jpg';
 import pastelCafe from '../assets/pastel_cafe.jpg';
 
+import hostPortrait from '../assets/host_portrait.jpg';
 import detailCharcoalHatching from '../assets/detail_charcoal_hatching.jpg';
 import detailStillLifeGlaze from '../assets/detail_still_life_glaze.jpg';
 import detailAlleyReflection from '../assets/detail_alley_reflection.jpg';
 
-export type PageRoute = 'home' | 'exhibitions' | 'atelier' | 'contact';
+export type PageRoute = 'home' | 'exhibitions' | 'students' | 'atelier' | 'contact';
 
 export interface Artwork {
   id: string;
@@ -70,6 +71,7 @@ export interface ExhibitionMeta {
 
 export interface Exhibition {
   id: string;
+  category: 'exhibition' | 'student';
   termCode: string;
   periodZh: string;
   periodEn: string;
@@ -121,8 +123,8 @@ export const TEACHER_PROFILE = {
   name: '許湘鈴',
   englishName: 'Hsu Hsiang Ling',
   role: '主持人／繪畫指導',
-  portraitImage: stillLifeTea,
-  portraitCaption: '工作室午後自然光靜物擺設｜油彩與日常器物研究',
+  portraitImage: hostPortrait,
+  portraitCaption: '許湘鈴 Hsu Hsiang Ling｜三木目畫室主持人',
   paragraphs: [
     '自國立清華大學工程與系統科學系跨足藝術創作，並於國立台灣藝術大學美術系研究所深造，現亦擔任臺大綠野社社團指導老師，長期專注於油畫與繪畫創作及教學。',
     '在三木目畫室，課堂不追求速成模板或討喜的可愛構圖，而是回歸最根本的「觀察」——將日常、光影與旅途記憶沉澱在畫布上，陪每位成人學員以安靜而誠實的節奏建立屬於自己的觀看方式。',
@@ -178,6 +180,7 @@ export const STUDIO_PILLARS = [
 export const EXHIBITIONS: Exhibition[] = [
   {
     id: 'after-the-journey-2026',
+    category: 'exhibition',
     termCode: 'FEATURED EXHIBITION',
     periodZh: '2026 繪畫創作聯展',
     periodEn: 'AFTER THE JOURNEY · 2026',
@@ -223,7 +226,8 @@ export const EXHIBITIONS: Exhibition[] = [
   },
   {
     id: 'autumn-2026',
-    termCode: 'EXHIBITION 02',
+    category: 'student',
+    termCode: 'STUDENT SHOWCASE 01',
     periodZh: '2026 秋季期展（示範）',
     periodEn: 'AUTUMN 2026',
     title: '《靜光與器物》',
@@ -237,7 +241,8 @@ export const EXHIBITIONS: Exhibition[] = [
   },
   {
     id: 'spring-2026',
-    termCode: 'EXHIBITION 03',
+    category: 'student',
+    termCode: 'STUDENT SHOWCASE 02',
     periodZh: '2026 春季期展（示範）',
     periodEn: 'SPRING 2026',
     title: '《雨後街角與晨光》',
@@ -251,7 +256,8 @@ export const EXHIBITIONS: Exhibition[] = [
   },
   {
     id: 'archive-2025',
-    termCode: 'EXHIBITION 04',
+    category: 'student',
+    termCode: 'STUDENT SHOWCASE 03',
     periodZh: '2025 基礎研究特展（示範）',
     periodEn: 'ARCHIVE 2025',
     title: '《石膏與結構》',

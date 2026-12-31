@@ -10,6 +10,7 @@ interface HeaderProps {
 const NAV_ITEMS: { route: PageRoute; zh: string; en: string }[] = [
   { route: 'home', zh: '首頁', en: 'HOME' },
   { route: 'exhibitions', zh: '展廳與畫作', en: 'EXHIBITIONS' },
+  { route: 'students', zh: '學員作品', en: 'STUDENTS' },
   { route: 'atelier', zh: '關於工作室', en: 'ATELIER' },
   { route: 'contact', zh: '聯繫洽詢', en: 'CONTACT' },
 ];
